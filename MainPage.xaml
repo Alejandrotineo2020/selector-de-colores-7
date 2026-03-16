@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="selectordecolores.MainPage" 
+             Title="selector de colores"
+             BackgroundColor="Black">
+
+
+
+
+    <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+        <Label Text="Selector de Colores"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="#2C3E50"
+               HorizontalTextAlignment="Center" />
+
+        <Frame CornerRadius="15" HasShadow="True" BorderColor="#DDD" Padding="10">
+            <Picker x:Name="ColorPicker"
+                    Title="-- Elige un color --"
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    SelectedIndexChanged="OnColorChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Rojo</x:String>
+                        <x:String>Rosado</x:String>
+                        <x:String>Amarillo</x:String>
+                        <x:String>Azul</x:String>
+                        <x:String>Verde</x:String>
+                        <x:String>Morado</x:String>
+                        <x:String>Naranja</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+        </Frame>
+
+        <Frame x:Name="DisplayFrame"
+               HeightRequest="260"
+               WidthRequest="260"
+               CornerRadius="130"
+               HorizontalOptions="Center"
+               BackgroundColor="#EEEEEE"
+               BorderColor="#CCCCCC"
+               HasShadow="True">
+
+            <Label x:Name="ColorStatus"
+                   Text="Esperando color"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   FontSize="18"
+                   TextColor="#999"
+                   FontAttributes="Bold"/>
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>
